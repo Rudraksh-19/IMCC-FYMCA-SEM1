@@ -73,3 +73,26 @@ def create_student(student: Student):
         "message":"Student created successfully",
         "student_id": student_id
     }
+
+@app.get("/students/{student_id}")
+def get_student(student_id: int):
+
+    connection = get_db_connection()
+    cursor = connection.cursor(dictionary=True)
+
+    query = "SELECT * FROM students WHERE id = %s"
+
+    cursor.execute(query, (student_id,))
+
+    student = cursor.fetchone()
+
+    cursor.close()
+    connection.close()
+
+    if student is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Student not found"
+        )
+
+    return student
