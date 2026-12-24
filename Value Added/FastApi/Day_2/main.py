@@ -1,7 +1,20 @@
 from fastapi import FastAPI
 from pymongo import MongoClient
+from pydantic import BaseModel
+from bson import ObjectId
 
 app = FastAPI()
+
+class Student(BaseModel):
+    name: str
+    email: str
+    course: str
+
+
+class StudentUpdate(BaseModel):
+    name: str | None = None
+    email: str | None = None
+    course: str | None = None
 
 
 
