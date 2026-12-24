@@ -1,13 +1,23 @@
 from fastapi import FastAPI
-
+from pymongo import MongoClient
 
 app = FastAPI()
 
-@app.get("/")
 
+
+# MongoDB Connection
+client = MongoClient("mongodb://localhost:27017/")
+
+# Select Database
+db = client["student_db"]
+
+# Select Collection
+students_collection = db["students"]
+
+@app.get("/")
 def home():
     return{
-        "message": "Welcome to IMCC"
+        "message": "Mongodb connection added"
     }
 
 @app.get("/health")
