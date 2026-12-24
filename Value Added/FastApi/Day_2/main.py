@@ -35,3 +35,4 @@ def database_check():
             "message": "MongoDB connection failed",
             "error": str(e)
         }
+
