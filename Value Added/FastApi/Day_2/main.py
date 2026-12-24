@@ -21,8 +21,17 @@ def home():
     }
 
 @app.get("/health")
+def database_check():
 
-def health():
-    return {
-        "result":"Server is Working fine"
-    }
+    try:
+        client.admin.command("ping")
+
+        return {
+            "message": "MongoDB connected successfully"
+        }
+
+    except Exception as e:
+        return {
+            "message": "MongoDB connection failed",
+            "error": str(e)
+        }
